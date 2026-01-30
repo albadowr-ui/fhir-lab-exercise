@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FHIR Master | Interactive Lab Exercise</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .step-active { @apply bg-blue-600 text-white shadow-lg ring-4 ring-blue-100; }
+        .step-inactive { @apply bg-white text-slate-400 border border-slate-200; }
+        .text-active { @apply text-blue-600; }
+        .text-inactive { @apply text-slate-400; }
+        [lucide] { width: 20px; height: 20px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 px-6 py-4 flex justify-between items-center sticky top-0 z-50">
+        <div class="flex items-center gap-2">
+            <div class="bg-blue-600 p-2 rounded-lg">
+                <i data-lucide="database" class="text-white"></i>
+            </div>
+            <span class="font-bold text-xl tracking-tight">FHIR<span class="text-blue-600">Master</span></span>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="hidden md:flex items-center gap-2 text-sm font-medium text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                <i data-lucide="user" class="w-4 h-4"></i>
+                <span>Consultant Mode</span>
+            </div>
+            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors">
+                Share Exercise
+            </button>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Column: Clinical Context -->
+        <div class="lg:col-span-4 space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-blue-600 px-6 py-4">
+                    <h2 class="text-white font-semibold flex items-center gap-2">
+                        <i data-lucide="activity" class="text-blue-200"></i>
+                        Clinical Scenario
+                    </h2>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-4">Case Study: Emergency Triage</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between p-3 bg-slate-50 rounded-xl border border-slate-100">
+                            <span class="text-slate-500 text-sm uppercase tracking-wider font-semibold">Patient</span>
+                            <span class="font-bold text-blue-900">John Doe (55y)</span>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Patient presents to the ED with acute chest pain. You are tasked with digitizing his initial triage vitals into the hospital's FHIR-compliant Record system.
+                        </p>
+                        <div class="grid grid-cols-2 gap-3 pt-2">
+                            <div class="p-3 bg-red-50 rounded-xl border border-red-100">
+                                <div class="text-xs text-red-500 font-bold uppercase">Heart Rate</div>
+                                <div class="text-lg font-black text-red-900">110 bpm</div>
+                            </div>
+                            <div class="p-3 bg-orange-50 rounded-xl border border-orange-100">
+                                <div class="text-xs text-orange-500 font-bold uppercase">Blood Pressure</div>
+                                <div class="text-lg font-black text-orange-900">150/95 mmHg</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-blue-50 rounded-2xl p-6 border border-blue-100">
+                <div class="flex items-start gap-4">
+                    <div class="bg-blue-200 p-2 rounded-lg">
+                        <i data-lucide="lightbulb" class="text-blue-700"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-blue-900">Pro Consultant Tip</h4>
+                        <p class="text-blue-700 text-sm mt-1 leading-relaxed">
+                            Always verify the LOINC code system. Using incorrect codes is the #1 cause of data interoperability failure in FHIR implementations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Lab Steps -->
+        <div class="lg:col-span-8 space-y-6">
+            <!-- Progress Tracker -->
+            <div class="flex items-center justify-between px-4" id="progress-tracker">
+                <div class="flex flex-col items-center gap-2 cursor-pointer step-item" data-step="0">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center transition-all step-circle step-active">
+                        <i data-lucide="stethoscope"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-widest step-label text-active">Clinical</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 cursor-pointer step-item" data-step="1">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center transition-all step-circle step-inactive">
+                        <i data-lucide="code-2"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-widest step-label text-inactive">Mapping</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 cursor-pointer step-item" data-step="2">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center transition-all step-circle step-inactive">
+                        <i data-lucide="terminal"></i>
+                    </div>
+                    <span class="text-xs font-bold uppercase tracking-widest step-label text-inactive">Submission</span>
+                </div>
+            </div>
+
+            <!-- Task Card -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden min-h-[500px] flex flex-col">
+                <div class="p-8 flex-1">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span id="step-badge" class="bg-blue-100 text-blue-700 text-xs font-black px-3 py-1 rounded-full uppercase tracking-widest">
+                                Step 1
+                            </span>
+                            <h2 id="task-title" class="text-3xl font-black mt-2 text-slate-800">
+                                Identify the Resource
+                            </h2>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                            <i data-lucide="check-circle-2" class="text-slate-200 w-8 h-8"></i>
+                        </div>
+                    </div>
+
+                    <p id="task-desc" class="text-slate-600 text-lg mb-8 max-w-2xl">
+                        Determine which FHIR resource is used to record a heart rate measurement.
+                    </p>
+
+                    <!-- Mock Code Area -->
+                    <div class="bg-slate-900 rounded-2xl p-6 relative group overflow-hidden">
+                        <div class="absolute top-4 right-4 text-slate-500 text-xs font-mono uppercase tracking-widest">
+                            fhir_request.json
+                        </div>
+                        <pre class="text-blue-400 font-mono text-sm leading-relaxed" id="code-block">
+{
+  "resourceType": "<span class="bg-blue-900/50 text-blue-200 px-1 border-b border-blue-400 border-dashed animate-pulse italic font-bold" id="code-resource">Enter Resource...</span>",
+  "status": "final",
+  "code": {
+    "coding": [{
+      "system": "http://loinc.org",
+      "code": "<span class="bg-blue-900/50 text-blue-200 px-1 border-b border-blue-400 border-dashed italic" id="code-mapping">...</span>"
+    }]
+  },
+  "subject": { "reference": "Patient/example" },
+  "valueQuantity": {
+    "value": 110,
+    "unit": "bpm"
+  }
+}</pre>
+                    </div>
+                    
+                    <div id="hint-box" class="hidden mt-6 flex items-start gap-3 bg-amber-50 p-4 rounded-xl border border-amber-100 text-amber-800">
+                        <i data-lucide="alert-circle" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                        <p id="hint-text" class="text-sm font-medium"></p>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row gap-4 items-center justify-between">
+                    <button id="hint-toggle" class="text-slate-500 font-bold text-sm hover:text-slate-700 flex items-center gap-1 transition-colors">
+                        <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                        Need a hint?
+                    </button>
+                    <div class="flex gap-3 w-full sm:w-auto">
+                        <button id="prev-btn" class="hidden flex-1 sm:flex-none px-6 py-3 rounded-xl border border-slate-300 font-bold text-slate-600 bg-white hover:bg-slate-50 transition-all">
+                            Back
+                        </button>
+                        <button id="next-btn" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-lg shadow-blue-200 transition-all active:scale-95">
+                            <span id="next-btn-text">Next Step</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-12 border-t border-slate-200 py-8 px-6 text-center">
+        <p class="text-slate-400 text-sm font-medium">
+            Designed for Clinical Education by <span class="text-blue-600 font-bold">@rysala.jo</span>
+        </p>
+    </footer>
+
+    <script>
+        // State Management
+        let currentStep = 0;
+        let hintVisible = false;
+
+        const tasks = [
+            {
+                title: "Identify the Resource",
+                desc: "Determine which FHIR resource is used to record a heart rate measurement.",
+                resourceText: "Enter Resource...",
+                mappingText: "...",
+                hint: "This resource is used for measurements and assertions about a patient."
+            },
+            {
+                title: "Map the LOINC Code",
+                desc: "Search for the correct LOINC code for 'Heart Rate'.",
+                resourceText: "Observation",
+                mappingText: "Enter Code...",
+                hint: "LOINC is the standard for lab and clinical observations."
+            },
+            {
+                title: "Structure the JSON",
+                desc: "Construct a valid FHIR Observation JSON with valueQuantity of 110.",
+                resourceText: "Observation",
+                mappingText: "8867-4",
+                hint: "Ensure you include 'status': 'final'."
+            }
+        ];
+
+        // UI Elements
+        const taskTitle = document.getElementById('task-title');
+        const taskDesc = document.getElementById('task-desc');
+        const stepBadge = document.getElementById('step-badge');
+        const codeResource = document.getElementById('code-resource');
+        const codeMapping = document.getElementById('code-mapping');
+        const hintBox = document.getElementById('hint-box');
+        const hintText = document.getElementById('hint-text');
+        const nextBtnText = document.getElementById('next-btn-text');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const hintToggle = document.getElementById('hint-toggle');
+        const stepItems = document.querySelectorAll('.step-item');
+
+        function updateUI() {
+            const task = tasks[currentStep];
+            
+            // Text updates
+            taskTitle.innerText = task.title;
+            taskDesc.innerText = task.desc;
+            stepBadge.innerText = `Step ${currentStep + 1}`;
+            codeResource.innerText = task.resourceText;
+            codeMapping.innerText = task.mappingText;
+            hintText.innerText = task.hint;
+
+            // Hint state
+            hintVisible = false;
+            hintBox.classList.add('hidden');
+
+            // Button states
+            prevBtn.classList.toggle('hidden', currentStep === 0);
+            nextBtnText.innerText = currentStep === tasks.length - 1 ? "Complete Exercise" : "Next Step";
+
+            // Progress tracker updates
+            stepItems.forEach((item, idx) => {
+                const circle = item.querySelector('.step-circle');
+                const label = item.querySelector('.step-label');
+                
+                if (idx === currentStep) {
+                    circle.className = 'w-10 h-10 rounded-full flex items-center justify-center transition-all step-circle step-active';
+                    label.className = 'text-xs font-bold uppercase tracking-widest step-label text-active';
+                } else {
+                    circle.className = 'w-10 h-10 rounded-full flex items-center justify-center transition-all step-circle step-inactive';
+                    label.className = 'text-xs font-bold uppercase tracking-widest step-label text-inactive';
+                }
+            });
+
+            // Re-render icons
+            lucide.createIcons();
+        }
+
+        // Event Listeners
+        nextBtn.addEventListener('click', () => {
+            if (currentStep < tasks.length - 1) {
+                currentStep++;
+                updateUI();
+            } else {
+                alert("Exercise Completed! You have successfully structured a FHIR Observation.");
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 0) {
+                currentStep--;
+                updateUI();
+            }
+        });
+
+        hintToggle.addEventListener('click', () => {
+            hintVisible = !hintVisible;
+            hintBox.classList.toggle('hidden', !hintVisible);
+        });
+
+        stepItems.forEach(item => {
+            item.addEventListener('click', () => {
+                currentStep = parseInt(item.getAttribute('data-step'));
+                updateUI();
+            });
+        });
+
+        // Initialize Icons and UI
+        window.onload = () => {
+            lucide.createIcons();
+            updateUI();
+        };
+    </script>
+</body>
+</html>
